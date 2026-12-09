@@ -8,6 +8,7 @@ object Targets {
     val packages = setOf(
         "com.fitbit.FitbitMobile",
         "com.google.android.apps.wear.companion",
-        "com.google.android.apps.healthdata"
+        "com.google.android.apps.healthdata",
+        "com.google.android.gms"
     )
 }
