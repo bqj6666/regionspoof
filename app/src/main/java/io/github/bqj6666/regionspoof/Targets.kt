@@ -4,8 +4,7 @@ package io.github.bqj6666.regionspoof
 object Targets {
     const val REGION = "TW"
     val packages = setOf(
-        "com.google.android.apps.wear.companion",
-        "com.google.android.apps.fitness",
-        "com.fitbit.FitbitMobile"
+        "com.fitbit.FitbitMobile",
+        "com.google.android.apps.wear.companion"
     )
 }
