@@ -31,6 +31,7 @@ class XposedEntry : XposedModule() {
         
         runCatching { hookWearCountry(pkg) }
         runCatching { hookLocale(pkg) }
+        runCatching { hookTimeZone(pkg) }
         runCatching { hookTelephony(pkg) }
     }
 
@@ -54,6 +55,12 @@ class XposedEntry : XposedModule() {
         val cfgLocales = Class.forName("android.content.res.Configuration")
             .getMethod("getLocales")
         hook(cfgLocales).intercept { android.os.LocaleList(target) }
+    }
+
+    /** 让目标应用看到台北时区 */
+    private fun hookTimeZone(pkg: String) {
+        val tz = java.util.TimeZone.getTimeZone(Targets.TIMEZONE)
+        hook(java.util.TimeZone::class.java.getMethod("getDefault")).intercept { tz }
     }
 
     /** SIM / 网络国家 */
