@@ -7,4 +7,3 @@ description=按应用伪装地区/语言，仅用于让 Wear 伴侣与 Health �
 minApiVersion=101
 targetApiVersion=102
 staticScope=true
-autoHotReload=true
