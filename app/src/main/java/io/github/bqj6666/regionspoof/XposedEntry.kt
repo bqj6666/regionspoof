@@ -18,7 +18,7 @@ class XposedEntry : XposedModule() {
         val pkg = param.packageName
         if (pkg !in Targets.packages) return
         runCatching { hookWearCountry(pkg) }
-        runCatching { hookLegalCountry(pkg) }
+        runCatching { hookLocale(pkg) }
         runCatching { hookTelephony(pkg) }
     }
 
@@ -34,14 +34,14 @@ class XposedEntry : XposedModule() {
         }
     }
 
-    /** Health 自己持久化的法律国家（LegalCountry），默认会写成 CN */
-    private fun hookLegalCountry(pkg: String) {
-        val cls = Class.forName("android.app.SharedPreferencesImpl")
-        val getString = cls.getMethod("getString", String::class.java, String::class.java)
-        hook(getString).intercept { chain ->
-            val key = chain.args.getOrNull(0) as? String
-            if (key == "LegalCountry") Targets.REGION else chain.proceed()
-        }
+    /** 让目标应用看到 zh-TW，从而把国家算成 TW */
+    private fun hookLocale(pkg: String) {
+        val target = java.util.Locale.forLanguageTag(Targets.REGION)
+        val getDefault = java.util.Locale::class.java.getMethod("getDefault")
+        hook(getDefault).intercept { target }
+        val cfgLocales = Class.forName("android.content.res.Configuration")
+            .getMethod("getLocales")
+        hook(cfgLocales).intercept { android.os.LocaleList(target) }
     }
 
     /** SIM / 网络国家 */
