@@ -1,7 +1,7 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "io.github.bqj6666.regionspoof"
+    namespace = "io.github.bqj6666.regionspoofv2"
     compileSdk = 37
     compileSdkMinor = 2
 

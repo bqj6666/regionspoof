@@ -1,4 +1,4 @@
-package io.github.bqj6666.regionspoof
+package io.github.bqj6666.regionspoofv2
 
 import android.app.Activity
 import android.os.Bundle
