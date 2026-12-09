@@ -5,7 +5,7 @@ object Targets {
     const val REGION = "TW"
     val packages = setOf(
         "com.google.android.wearable.app",
-        "com.google.android.apps.healthdata",
+        "com.google.android.apps.fitness",
         "com.fitbit.FitbitMobile"
     )
 }
