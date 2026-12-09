@@ -3,6 +3,8 @@ package io.github.bqj6666.regionspoof
 import android.content.res.Resources
 import android.telephony.TelephonyManager
 import io.github.libxposed.api.XposedModule
+import io.github.libxposed.api.XposedModuleInterface.HotReloadedParam
+import io.github.libxposed.api.XposedModuleInterface.HotReloadingParam
 import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 
@@ -18,6 +20,10 @@ class XposedEntry : XposedModule() {
     override fun onModuleLoaded(param: ModuleLoadedParam) {
         android.util.Log.i("RegionSpoof", "module loaded, scope=${Targets.packages}")
     }
+
+    override fun onHotReloading(param: HotReloadingParam) {}
+
+    override fun onHotReloaded(param: HotReloadedParam) {}
 
     override fun onPackageReady(param: PackageReadyParam) {
         val pkg = param.packageName
@@ -56,7 +62,6 @@ class XposedEntry : XposedModule() {
         listOf("getSimCountryIso", "getNetworkCountryIso").forEach { name ->
             val m = tm.getMethod(name)
             hook(m).intercept { chain ->
-                chain.thisObject?.let { m.name }
                 Targets.REGION.lowercase()
             }
         }
