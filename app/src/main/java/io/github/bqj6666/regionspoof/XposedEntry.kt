@@ -21,7 +21,7 @@ class XposedEntry : XposedModule() {
         android.util.Log.i("RegionSpoof", "module loaded, scope=${Targets.packages}")
     }
 
-    override fun onHotReloading(param: HotReloadingParam): Boolean = true
+    override fun onHotReloading(param: HotReloadingParam): Boolean = false  // 不支持热重载，强制走冷加载
 
     override fun onHotReloaded(param: HotReloadedParam) {}
 
