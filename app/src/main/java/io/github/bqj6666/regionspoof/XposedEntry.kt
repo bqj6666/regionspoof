@@ -17,7 +17,7 @@ class XposedEntry : XposedModule() {
     override fun onPackageReady(param: PackageReadyParam) {
         val pkg = param.packageName
         if (pkg !in Targets.packages) return
-        runCatching { log("RegionSpoof injected into $pkg (${Targets.LOCALE})") }
+        runCatching { android.util.Log.i("RegionSpoof", "injected into $pkg locale=${Targets.LOCALE}") }
         runCatching { hookWearCountry(pkg) }
         runCatching { hookLocale(pkg) }
         runCatching { hookTelephony(pkg) }
