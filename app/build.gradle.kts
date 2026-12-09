@@ -6,7 +6,7 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "io.github.bqj6666.regionspoof"
+        applicationId = "io.github.bqj6666.regionspoofv2"
         minSdk = 30
         targetSdk = 37
         versionCode = 1
