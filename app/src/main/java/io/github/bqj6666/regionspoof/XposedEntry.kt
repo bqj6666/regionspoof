@@ -3,7 +3,7 @@ package io.github.bqj6666.regionspoof
 import android.content.res.Resources
 import android.telephony.TelephonyManager
 import io.github.libxposed.api.XposedModule
-import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam
+import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 
 /**
  * 极简地区伪装：仅对 scope.list 里的包生效，任何 hook 失败都静默跳过。
@@ -14,7 +14,7 @@ import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam
  */
 class XposedEntry : XposedModule() {
 
-    override fun onPackageLoaded(param: PackageLoadedParam) {
+    override fun onPackageReady(param: PackageReadyParam) {
         val pkg = param.packageName
         if (pkg !in Targets.packages) return
         runCatching { hookWearCountry(pkg) }
