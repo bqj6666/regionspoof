@@ -18,6 +18,7 @@ class XposedEntry : XposedModule() {
         val pkg = param.packageName
         if (pkg !in Targets.packages) return
         runCatching { hookWearCountry(pkg) }
+        runCatching { hookLegalCountry(pkg) }
         runCatching { hookTelephony(pkg) }
     }
 
@@ -30,6 +31,16 @@ class XposedEntry : XposedModule() {
         hook(getString).intercept { chain ->
             val key = chain.args.getOrNull(1) as? String
             if (key == "wear_companion_locale_country") Targets.REGION else chain.proceed()
+        }
+    }
+
+    /** Health 自己持久化的法律国家（LegalCountry），默认会写成 CN */
+    private fun hookLegalCountry(pkg: String) {
+        val cls = Class.forName("android.app.SharedPreferencesImpl")
+        val getString = cls.getMethod("getString", String::class.java, String::class.java)
+        hook(getString).intercept { chain ->
+            val key = chain.args.getOrNull(0) as? String
+            if (key == "LegalCountry") Targets.REGION else chain.proceed()
         }
     }
 
