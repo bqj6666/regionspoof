@@ -18,19 +18,17 @@ import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 class XposedEntry : XposedModule() {
 
     override fun onModuleLoaded(param: ModuleLoadedParam) {
-        android.util.Log.e("RegionSpoof", "MODULE_LOADED scope=${Targets.packages}")
+        
     }
 
-    override fun onHotReloading(param: HotReloadingParam): Boolean = false  // 不支持热重载，强制走冷加载
+    override fun onHotReloading(param: HotReloadingParam): Boolean = true
 
     override fun onHotReloaded(param: HotReloadedParam) {}
 
     override fun onPackageReady(param: PackageReadyParam) {
         val pkg = param.packageName
-        // 诊断：任何被注入的进程都打一行，用来区分“模块没加载”与“作用域没命中”
-        android.util.Log.e("RegionSpoof", "onPackageReady: $pkg")
         if (pkg !in Targets.packages) return
-        android.util.Log.e("RegionSpoof", "HOOKING $pkg -> ${Targets.REGION}/${Targets.LOCALE}")
+        
         runCatching { hookWearCountry(pkg) }
         runCatching { hookLocale(pkg) }
         runCatching { hookTelephony(pkg) }
