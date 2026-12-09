@@ -36,7 +36,7 @@ class XposedEntry : XposedModule() {
 
     /** 让目标应用看到 zh-TW，从而把国家算成 TW */
     private fun hookLocale(pkg: String) {
-        val target = java.util.Locale.forLanguageTag(Targets.REGION)
+        val target = java.util.Locale.forLanguageTag(Targets.LOCALE)
         val getDefault = java.util.Locale::class.java.getMethod("getDefault")
         hook(getDefault).intercept { target }
         val cfgLocales = Class.forName("android.content.res.Configuration")
