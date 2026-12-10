@@ -1,0 +1,5 @@
+id=io.github.bqj6666.probe
+name=RegionSpoof
+version=1.0.0
+author=bqj6666
+description=地区伪装（传统 Xposed API）
