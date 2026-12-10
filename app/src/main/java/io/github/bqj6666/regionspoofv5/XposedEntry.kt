@@ -42,6 +42,7 @@ class XposedEntry : XposedModule() {
         runCatching { hookCellAndLocation(pkg) }
         runCatching { hookTelephony(pkg) }
         runCatching { hookTelephonyDeep(pkg) }
+        runCatching { hookWifi(pkg) }
     }
 
     /** 让 Wear 伴侣读到期望国家而不是 CN */
@@ -112,6 +113,19 @@ class XposedEntry : XposedModule() {
         hook(tm.getMethod("getSimOperatorName")).intercept { Targets.CARRIER_NAME }
         val sub = Class.forName("android.telephony.SubscriptionInfo")
         hook(sub.getMethod("getCountryIso")).intercept { Targets.REGION.lowercase() }
+    }
+
+    /** Wi-Fi 信息：SSID/BSSID 伪装为台湾常见网络 */
+    private fun hookWifi(pkg: String) {
+        runCatching {
+            val wi = Class.forName("android.net.wifi.WifiInfo")
+            runCatching { hook(wi.getMethod("getSSID")).intercept { "\"CHT-WiFi\"" } }
+            runCatching { hook(wi.getMethod("getBSSID")).intercept { "02:11:22:33:44:55" } }
+        }
+        runCatching {
+            val wm = Class.forName("android.net.wifi.WifiManager")
+            runCatching { hook(wm.getMethod("getScanResults")).intercept { emptyList<Any>() } }
+        }
     }
 
     /** 让目标应用看到台北时区 */
