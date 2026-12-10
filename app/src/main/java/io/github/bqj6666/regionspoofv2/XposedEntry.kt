@@ -32,6 +32,7 @@ class XposedEntry : XposedModule() {
         runCatching { hookWearCountry(pkg) }
         runCatching { hookLocale(pkg) }
         runCatching { hookTimeZone(pkg) }
+        runCatching { hookSimIdentity(pkg) }
         runCatching { hookTelephony(pkg) }
         runCatching { hookTelephonyDeep(pkg) }
     }
@@ -71,6 +72,17 @@ class XposedEntry : XposedModule() {
             }
             hook(tm.getMethod("getSimOperatorName")).intercept { "TW Mobile" }
         }
+    }
+
+    /** SIM 身份：号码、MCC/MNC、运营商名、订阅国家 */
+    private fun hookSimIdentity(pkg: String) {
+        val tm = Class.forName("android.telephony.TelephonyManager")
+        hook(tm.getMethod("getLine1Number")).intercept { Targets.PHONE_NUMBER }
+        hook(tm.getMethod("getSimOperator")).intercept { Targets.MCC_MNC }
+        hook(tm.getMethod("getNetworkOperator")).intercept { Targets.MCC_MNC }
+        hook(tm.getMethod("getSimOperatorName")).intercept { Targets.CARRIER_NAME }
+        val sub = Class.forName("android.telephony.SubscriptionInfo")
+        hook(sub.getMethod("getCountryIso")).intercept { Targets.REGION.lowercase() }
     }
 
     /** 让目标应用看到台北时区 */
