@@ -6,7 +6,7 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "io.github.bqj6666.regionspoofv2"
+        applicationId = "io.github.bqj6666.regionspoofv3"
         minSdk = 30
         targetSdk = 37
         versionCode = 1
@@ -35,6 +35,5 @@ android {
 }
 
 dependencies {
-    compileOnly("io.github.libxposed:api:102.0.0")
     compileOnly("de.robv.android.xposed:api:82")
 }
