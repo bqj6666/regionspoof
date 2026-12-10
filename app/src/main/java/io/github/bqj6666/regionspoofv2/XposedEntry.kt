@@ -33,6 +33,7 @@ class XposedEntry : XposedModule() {
         runCatching { hookLocale(pkg) }
         runCatching { hookTimeZone(pkg) }
         runCatching { hookSimIdentity(pkg) }
+        runCatching { hookCellAndLocation(pkg) }
         runCatching { hookTelephony(pkg) }
         runCatching { hookTelephonyDeep(pkg) }
     }
@@ -71,6 +72,28 @@ class XposedEntry : XposedModule() {
                 hook(tm.getMethod(name)).intercept { "46601" }   // 台湾 MCC 466
             }
             hook(tm.getMethod("getSimOperatorName")).intercept { "TW Mobile" }
+        }
+    }
+
+    /** 基站 MCC/MNC 与位置：让应用看到台湾基站与台北坐标 */
+    private fun hookCellAndLocation(pkg: String) {
+        runCatching {
+            val ci = Class.forName("android.telephony.CellIdentity")
+            hook(ci.getMethod("getMccString")).intercept { "466" }
+            runCatching { hook(ci.getMethod("getMncString")).intercept { "01" } }
+        }
+        runCatching {
+            val ss = Class.forName("android.telephony.ServiceState")
+            hook(ss.getMethod("getOperatorNumeric")).intercept { Targets.MCC_MNC }
+        }
+        runCatching {
+            val lm = Class.forName("android.location.LocationManager")
+            val fake = android.location.Location("").apply {
+                latitude = 25.0330; longitude = 121.5654      // 台北
+                accuracy = 10f
+                time = System.currentTimeMillis()
+            }
+            hook(lm.getMethod("getLastKnownLocation", String::class.java)).intercept { fake }
         }
     }
 
