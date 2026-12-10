@@ -65,6 +65,10 @@ class XposedEntry : XposedModule() {
         val cfgLocales = Class.forName("android.content.res.Configuration")
             .getMethod("getLocales")
         hook(cfgLocales).intercept { android.os.LocaleList(target) }
+        runCatching {
+            val listDefault = Class.forName("android.os.LocaleList").getMethod("getDefault")
+            hook(listDefault).intercept { android.os.LocaleList(target) }
+        }
     }
 
     /** 更深一层的运营商信息：SubscriptionInfo.iso、MCC/MNC、运营商名 */
