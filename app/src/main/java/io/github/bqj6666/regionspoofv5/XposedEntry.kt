@@ -43,6 +43,7 @@ class XposedEntry : XposedModule() {
         runCatching { hookTelephony(pkg) }
         runCatching { hookTelephonyDeep(pkg) }
         runCatching { hookWifi(pkg) }
+        runCatching { hookWeb(pkg) }
     }
 
     /** 让 Wear 伴侣读到期望国家而不是 CN */
@@ -117,6 +118,23 @@ class XposedEntry : XposedModule() {
         hook(tm.getMethod("getSimOperatorName")).intercept { Targets.CARRIER_NAME }
         val sub = Class.forName("android.telephony.SubscriptionInfo")
         hook(sub.getMethod("getCountryIso")).intercept { Targets.REGION.lowercase() }
+    }
+
+    /** 记录 WebView 打开的 URL，用于定位服务端判定的网页地址 */
+    private fun hookWeb(pkg: String) {
+        runCatching {
+            val wv = Class.forName("android.webkit.WebView")
+            val m = wv.getMethod("loadUrl", String::class.java)
+            hook(m).intercept { chain ->
+                runCatching {
+                    val url = chain.args.getOrNull(0) as? String ?: ""
+                    val d = java.io.File("/sdcard/Android/data/$pkg/files")
+                    d.mkdirs()
+                    java.io.File(d, "regionspoof_urls.txt").appendText("$url\n")
+                }
+                chain.proceed()
+            }
+        }
     }
 
     /** Wi-Fi 信息：SSID/BSSID 伪装为台湾常见网络 */
