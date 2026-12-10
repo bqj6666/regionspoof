@@ -33,6 +33,7 @@ class XposedEntry : XposedModule() {
         runCatching { hookLocale(pkg) }
         runCatching { hookTimeZone(pkg) }
         runCatching { hookTelephony(pkg) }
+        runCatching { hookTelephonyDeep(pkg) }
     }
 
     /** 让 Wear 伴侣读到期望国家而不是 CN */
@@ -55,6 +56,21 @@ class XposedEntry : XposedModule() {
         val cfgLocales = Class.forName("android.content.res.Configuration")
             .getMethod("getLocales")
         hook(cfgLocales).intercept { android.os.LocaleList(target) }
+    }
+
+    /** 更深一层的运营商信息：SubscriptionInfo.iso、MCC/MNC、运营商名 */
+    private fun hookTelephonyDeep(pkg: String) {
+        runCatching {
+            val subInfo = Class.forName("android.telephony.SubscriptionInfo")
+            hook(subInfo.getMethod("getCountryIso")).intercept { Targets.REGION.lowercase() }
+        }
+        runCatching {
+            val tm = Class.forName("android.telephony.TelephonyManager")
+            listOf("getSimOperator", "getNetworkOperator").forEach { name ->
+                hook(tm.getMethod(name)).intercept { "46601" }   // 台湾 MCC 466
+            }
+            hook(tm.getMethod("getSimOperatorName")).intercept { "TW Mobile" }
+        }
     }
 
     /** 让目标应用看到台北时区 */
