@@ -1,4 +1,4 @@
-package io.github.bqj6666.regionspoofv4
+package io.github.bqj6666.regionspoofv5
 
 import android.content.res.Resources
 import android.telephony.TelephonyManager

@@ -1,4 +1,4 @@
-package io.github.bqj6666.regionspoofv4
+package io.github.bqj6666.regionspoofv5
 
 /** 目标包 → 期望国家（ISO-3166 alpha-2，小写用于 telephony） */
 object Targets {
