@@ -1,12 +1,12 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "io.github.bqj6666.probe"
+    namespace = "io.github.bqj6666.regionspoofv4"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "io.github.bqj6666.probe"
+        applicationId = "io.github.bqj6666.regionspoofv4"
         minSdk = 30
         targetSdk = 37
         versionCode = 1
@@ -27,10 +27,6 @@ android {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }
-    }
-
-    packaging {
-        resources.merges += "META-INF/xposed/*"
     }
 }
 
