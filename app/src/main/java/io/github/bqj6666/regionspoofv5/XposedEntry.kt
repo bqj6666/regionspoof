@@ -27,6 +27,12 @@ class XposedEntry : XposedModule() {
 
     override fun onPackageReady(param: PackageReadyParam) {
         val pkg = param.packageName
+        runCatching {
+            val d = java.io.File("/sdcard/Android/data/$pkg/files")
+            d.mkdirs()
+            java.io.File(d, "regionspoof_injected.txt")
+                .writeText("injected $pkg ${Targets.REGION}/${Targets.LOCALE} ${System.currentTimeMillis()}\n")
+        }
         if (pkg !in Targets.packages) return
         
         runCatching { hookWearCountry(pkg) }
