@@ -1,10 +1,9 @@
+minApiVersion=101
+targetApiVersion=102
 id=io.github.bqj6666.regionspoofv5
 name=RegionSpoof
 version=1.0.0
-versionCode=1
 author=bqj6666
 description=按应用伪装地区/语言/时区/运营商
-minApiVersion=100
-targetApiVersion=100
 staticScope=true
 autoHotReload=true
