@@ -1,12 +1,12 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "io.github.bqj6666.regionspoofv4"
+    namespace = "io.github.bqj6666.probe"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "io.github.bqj6666.regionspoofv4"
+        applicationId = "io.github.bqj6666.probe"
         minSdk = 30
         targetSdk = 37
         versionCode = 1
