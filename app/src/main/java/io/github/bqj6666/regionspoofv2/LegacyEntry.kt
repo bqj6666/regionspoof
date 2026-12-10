@@ -44,6 +44,39 @@ class LegacyEntry : IXposedHookLoadPackage {
             }
         }
         runCatching {
+            XposedHelpers.findAndHookMethod("android.telephony.TelephonyManager",
+                lpparam.classLoader, "getLine1Number",
+                object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        param.result = Targets.PHONE_NUMBER
+                    }
+                })
+        }
+        runCatching {
+            listOf("getSimOperator", "getNetworkOperator").forEach { m ->
+                XposedHelpers.findAndHookMethod("android.telephony.TelephonyManager",
+                    lpparam.classLoader, m, object : XC_MethodHook() {
+                        override fun afterHookedMethod(param: MethodHookParam) {
+                            param.result = Targets.MCC_MNC
+                        }
+                    })
+            }
+            XposedHelpers.findAndHookMethod("android.telephony.TelephonyManager",
+                lpparam.classLoader, "getSimOperatorName", object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        param.result = Targets.CARRIER_NAME
+                    }
+                })
+        }
+        runCatching {
+            XposedHelpers.findAndHookMethod("android.telephony.SubscriptionInfo",
+                lpparam.classLoader, "getCountryIso", object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        param.result = Targets.REGION.lowercase()
+                    }
+                })
+        }
+        runCatching {
             XposedHelpers.findAndHookMethod("android.provider.Settings\$Global",
                 lpparam.classLoader, "getString",
                 android.content.ContentResolver::class.java, String::class.java,
